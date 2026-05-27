@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grand Casino Imperial - Ultimate Multi-Game Suite</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700;900&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+  <!-- Styles CSS -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="theme-classic">
+  <canvas id="particles-canvas"></canvas>
+
+  <div class="app-container">
+    <!-- Header: Navigation and Controls -->
+    <header class="game-header">
+      <div class="brand cursor-pointer" id="btn-lobby">
+        <span class="gold-text">GRAND CASINO</span>
+        <h1 id="header-title">LOBBY IMPERIAL</h1>
+      </div>
+
+      <!-- Navigation Tabs for 7 Games -->
+      <nav class="game-navigation">
+        <button class="nav-tab active" data-target="lobby-view">LOBBY</button>
+        <button class="nav-tab" data-target="blackjack-view">BLACKJACK</button>
+        <button class="nav-tab" data-target="roulette-view">ROULETTE</button>
+        <button class="nav-tab" data-target="slots-view">SLOTS</button>
+        <button class="nav-tab" data-target="poker-view">VIDEO POKER</button>
+        <button class="nav-tab" data-target="baccarat-view">BACCARAT</button>
+        <button class="nav-tab" data-target="craps-view">CRAPS</button>
+        <button class="nav-tab" data-target="wheel-view">ROUE DE LA FORTUNE</button>
+      </nav>
+
+      <div class="header-controls">
+        <button id="btn-stats" class="header-btn" title="Statistiques">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+        </button>
+        <button id="btn-sound" class="header-btn" title="Activer/Couper le son">
+          <svg id="sound-icon-on" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+        </button>
+        <button id="theme-btn" class="header-btn" title="Changer le thème">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Shared Balance HUD -->
+    <div class="hud-bar global-hud">
+      <div class="hud-item">
+        <span class="hud-label">SOLDE GLOBAL</span>
+        <span class="hud-value gold-text" id="balance-value">1 000 €</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">MISE EN COURS</span>
+        <span class="hud-value" id="total-bet-value">0 €</span>
+      </div>
+    </div>
+
+    <!-- Main Views Frame -->
+    <div class="views-wrapper">
+      
+      <!-- 1. LOBBY VIEW -->
+      <section id="lobby-view" class="game-view active">
+        <div class="lobby-welcome">
+          <h2>Salons Privés Impériaux</h2>
+          <p>Profitez de notre suite de 7 jeux de casino légendaires avec solde instantanément partagé.</p>
+        </div>
+        <div class="lobby-grid">
+          <div class="game-card" data-target="blackjack-view">
+            <div class="card-bg-glow" style="background: radial-gradient(circle, rgba(230,184,0,0.15) 0%, transparent 70%);"></div>
+            <div class="game-card-content">
+              <span class="card-tag">JEU DE CARTES</span>
+              <h3>BLACKJACK</h3>
+              <p>Affrontez la banque. Doubles, Divisions (Split) et Assurances réalistes.</p>
+              <button class="play-card-btn">S'INSTALLER</button>
+            </div>
+          </div>
+          <div class="game-card" data-target="roulette-view">
+            <div class="card-bg-glow" style="background: radial-gradient(circle, rgba(255,59,48,0.15) 0%, transparent 70%);"></div>
+            <div class="game-card-content">
+              <span class="card-tag">TABLE DE JEU</span>
+              <h3>ROULETTE</h3>
+              <p>Misez sur les numéros, couleurs ou tiers. Cylindre 3D fluide.</p>
+              <button class="play-card-btn">S'INSTALLER</button>
+            </div>
+          </div>
+          <div class="game-card" data-target="slots-view">
+            <div class="card-bg-glow" style="background: radial-gradient(circle, rgba(0,255,204,0.15) 0%, transparent 70%);"></div>
+            <div class="game-card-content">
+              <span class="card-tag">MACHINE À SOUS</span>
+              <h3>SLOTS ROYALE</h3>
+              <p>Tentez le jackpot de x100 sur nos rouleaux mécaniques haute fidélité.</p>
+              <button class="play-card-btn">S'INSTALLER</button>
+            </div>
+          </div>
+          <div class="game-card" data-target="poker-view">
+            <div class="card-bg-glow" style="background: radial-gradient(circle, rgba(156,39,176,0.15) 0%, transparent 70%);"></div>
+            <div class="game-card-content">
+              <span class="card-tag">CONSOLE RETRO</span>
+              <h3>VIDEO POKER</h3>
+              <p>Jacks or Better classique. Gardez vos cartes et visez la Quinte Flush Royale !</p>
+              <button class="play-card-btn">S'INSTALLER</button>
+            </div>
+          </div>
+          <div class="game-card" data-target="baccarat-view">
+            <div class="card-bg-glow" style="background: radial-gradient(circle, rgba(0,123,255,0.15) 0%, transparent 70%);"></div>
+            <div class="game-card-content">
+              <span class="card-tag">TABLE VIP</span>
+              <h3>BACCARAT</h3>
+              <p>Le jeu légendaire de comparaison. Pariez sur le Joueur, le Banquier ou l'Égalité.</p>
+              <button class="play-card-btn">S'INSTALLER</button>
+            </div>
+          </div>
+          <div class="game-card" data-target="craps-view">
+            <div class="card-bg-glow" style="background: radial-gradient(circle, rgba(255,159,0,0.15) 0%, transparent 70%);"></div>
+            <div class="game-card-content">
+              <span class="card-tag">JEU DE DÉS</span>
+              <h3>CRAPS ROYALE</h3>
+              <p>Misez sur le Pass ou Don't Pass, lancez les dés 3D physiques et établissez le Point.</p>
+              <button class="play-card-btn">S'INSTALLER</button>
+            </div>
+          </div>
+          <div class="game-card" data-target="wheel-view">
+            <div class="card-bg-glow" style="background: radial-gradient(circle, rgba(0,255,204,0.15) 0%, transparent 70%);"></div>
+            <div class="game-card-content">
+              <span class="card-tag">ROUE SPECIALE</span>
+              <h3>ROUE DE LA FORTUNE</h3>
+              <p>Pariez sur les multiplicateurs de la roue géante verticale animée en temps réel.</p>
+              <button class="play-card-btn">S'INSTALLER</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. BLACKJACK VIEW -->
+      <section id="blackjack-view" class="game-view">
+        <main class="casino-table">
+          <div class="table-felt">
+            <div class="shoe-container"><div class="deck-shoe"><div class="cards-count" id="shoe-count">6 Decks</div></div></div>
+            <div class="dealer-section">
+              <div class="dealer-info"><span class="badge">CROUPIER</span><span class="score-badge" id="dealer-score">-</span></div>
+              <div class="cards-wrapper" id="dealer-cards"></div>
+            </div>
+            <div class="table-markings">
+              <div class="marking-line gold-glow">BLACKJACK PAYS 3 TO 2</div>
+              <div class="marking-line-small">Dealer must stand on 17 and draw to 16</div>
+            </div>
+            <div class="player-section">
+              <div id="hands-container" class="hands-container">
+                <div class="player-hand active" id="hand-0">
+                  <div class="hand-header"><span class="score-badge" id="hand-0-score">0</span></div>
+                  <div class="cards-wrapper" id="hand-0-cards"></div>
+                  <div class="bet-spot">
+                    <div class="bet-chip-stack" id="hand-0-chips"></div>
+                    <div class="bet-value" id="hand-0-bet-value">0 €</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+        <div class="action-buttons-container">
+          <button id="btn-surrender" class="action-btn secondary" disabled>SURRENDER</button>
+          <button id="btn-insurance" class="action-btn secondary" disabled>ASSURANCE</button>
+          <button id="btn-split" class="action-btn secondary" disabled>SPLIT</button>
+          <button id="btn-double" class="action-btn secondary" disabled>DOUBLE</button>
+          <button id="btn-stand" class="action-btn primary" disabled>RESTER</button>
+          <button id="btn-hit" class="action-btn primary" disabled>TIRER</button>
+        </div>
+      </section>
+
+      <!-- 3. ROULETTE VIEW -->
+      <section id="roulette-view" class="game-view">
+        <div class="roulette-felt-container">
+          <div class="wheel-panel">
+            <div class="wheel-outer">
+              <div class="wheel-spinner" id="roulette-spinner">
+                <svg viewBox="0 0 200 200" width="100%" height="100%" id="wheel-svg"></svg>
+              </div>
+              <div class="wheel-center"><div class="wheel-ball" id="roulette-ball"></div></div>
+            </div>
+            <div class="winning-display" id="roulette-winning-display"><span id="winning-number">-</span></div>
+          </div>
+          <div class="betting-grid-panel">
+            <div class="grid-table-container">
+              <div class="roulette-grid">
+                <div class="grid-num number-0" data-number="0">0</div>
+                <div class="numbers-block" id="grid-numbers-block"></div>
+                <div class="outside-bets-row">
+                  <div class="outside-bet" data-type="red" style="color:#ff3b30; font-weight:900;">ROUGE</div>
+                  <div class="outside-bet" data-type="black" style="color:#ffffff; font-weight:900;">NOIR</div>
+                  <div class="outside-bet" data-type="even">PAIR</div>
+                  <div class="outside-bet" data-type="odd">IMPAIR</div>
+                  <div class="outside-bet" data-type="1to18">1-18</div>
+                  <div class="outside-bet" data-type="19to36">19-36</div>
+                </div>
+                <div class="outside-dozens">
+                  <div class="outside-bet dozen" data-type="1st12">1ère Douzaine</div>
+                  <div class="outside-bet dozen" data-type="2nd12">2ème Douzaine</div>
+                  <div class="outside-bet dozen" data-type="3rd12">3ème Douzaine</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="action-buttons-container">
+          <div style="grid-column: span 3; text-align: left; align-self: center; font-size: 0.85rem; opacity: 0.8;" id="roulette-bet-status">
+            Sélectionnez un jeton en bas et cliquez sur la table pour miser.
+          </div>
+          <button id="btn-roulette-spin" class="action-btn primary" style="grid-column: span 3;">LANCER LA ROULETTE</button>
+        </div>
+      </section>
+
+      <!-- 4. SLOTS VIEW -->
+      <section id="slots-view" class="game-view">
+        <div class="slots-machine-container">
+          <div class="slots-casing glassmorphism">
+            <div class="casing-glow"></div>
+            <header class="slots-header"><span class="slots-gold-title">SLOTS ROYALE</span></header>
+            <div class="reels-window">
+              <div class="reel-strip" id="reel-0"><div class="reel-container"></div></div>
+              <div class="reel-strip" id="reel-1"><div class="reel-container"></div></div>
+              <div class="reel-strip" id="reel-2"><div class="reel-container"></div></div>
+            </div>
+            <div class="slots-paytable">
+              <div class="pay-item">🍒🍒🍒 <span>x3 Mise</span></div>
+              <div class="pay-item">🍋🍋🍋 <span>x5 Mise</span></div>
+              <div class="pay-item">🍀🍀🍀 <span>x10 Mise</span></div>
+              <div class="pay-item">🔔🔔🔔 <span>x25 Mise</span></div>
+              <div class="pay-item">💎💎💎 <span>x50 Mise</span></div>
+              <div class="pay-item">7️⃣7️⃣7️⃣ <span>x100 JACKPOT</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="action-buttons-container">
+          <div style="grid-column: span 2; display: flex; align-items: center; gap: 8px;">
+            <span style="font-size:0.75rem; opacity:0.7; font-weight:700;">MISE :</span>
+            <button class="slots-bet-opt active" data-bet="5">5 €</button>
+            <button class="slots-bet-opt" data-bet="25">25 €</button>
+            <button class="slots-bet-opt" data-bet="100">100 €</button>
+            <button class="slots-bet-opt" data-bet="500">500 €</button>
+          </div>
+          <button id="btn-slots-spin" class="action-btn primary" style="grid-column: span 4;">TIRER LE LEVIER</button>
+        </div>
+      </section>
+
+      <!-- 5. VIDEO POKER VIEW -->
+      <section id="poker-view" class="game-view">
+        <div class="poker-console-container">
+          <div class="poker-screen glassmorphism">
+            <header class="poker-screen-header">
+              <span class="poker-screen-title">JACKS OR BETTER</span>
+              <span id="poker-hand-evaluation" class="poker-result-glow">-</span>
+            </header>
+            <div class="poker-cards-container" id="poker-cards-row"></div>
+            <div class="poker-paytable-grid" id="poker-paytable">
+              <div class="poker-pay-row" data-rank="9"><span>Quinte Flush Royale</span><span class="pay-val">250x</span></div>
+              <div class="poker-pay-row" data-rank="8"><span>Quinte Flush</span><span class="pay-val">50x</span></div>
+              <div class="poker-pay-row" data-rank="7"><span>Carré (4 of a Kind)</span><span class="pay-val">25x</span></div>
+              <div class="poker-pay-row" data-rank="6"><span>Full House</span><span class="pay-val">9x</span></div>
+              <div class="poker-pay-row" data-rank="5"><span>Couleur (Flush)</span><span class="pay-val">6x</span></div>
+              <div class="poker-pay-row" data-rank="4"><span>Quinte (Straight)</span><span class="pay-val">4x</span></div>
+              <div class="poker-pay-row" data-rank="3"><span>Brelan (3 of a Kind)</span><span class="pay-val">3x</span></div>
+              <div class="poker-pay-row" data-rank="2"><span>Double Paire</span><span class="pay-val">2x</span></div>
+              <div class="poker-pay-row" data-rank="1"><span>Paire de Valets ou Mieux</span><span class="pay-val">1x</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="action-buttons-container">
+          <div style="grid-column: span 2; display: flex; align-items: center; gap: 8px;">
+            <span style="font-size:0.75rem; opacity:0.7; font-weight:700;">MISE :</span>
+            <button class="poker-bet-opt active" data-bet="5">5 €</button>
+            <button class="poker-bet-opt" data-bet="25">25 €</button>
+            <button class="poker-bet-opt" data-bet="100">100 €</button>
+            <button class="poker-bet-opt" data-bet="500">500 €</button>
+          </div>
+          <button id="btn-poker-draw" class="action-btn primary" style="grid-column: span 4;">DISTRIBUER / TIRER</button>
+        </div>
+      </section>
+
+      <!-- 6. BACCARAT VIEW -->
+      <section id="baccarat-view" class="game-view">
+        <div class="baccarat-table-container">
+          <div class="baccarat-table felt-felt">
+            <div class="baccarat-grid-layout">
+              <div class="baccarat-hand-box" id="baccarat-player-box">
+                <div class="baccarat-box-header"><span>JOUEUR (PUNTO)</span><span class="baccarat-score-badge" id="baccarat-player-score">0</span></div>
+                <div class="cards-wrapper baccarat-cards" id="baccarat-player-cards"></div>
+              </div>
+              <div class="baccarat-hand-box" id="baccarat-banker-box">
+                <div class="baccarat-box-header"><span>BANQUIER (BANCO)</span><span class="baccarat-score-badge" id="baccarat-banker-score">0</span></div>
+                <div class="cards-wrapper baccarat-cards" id="baccarat-banker-cards"></div>
+              </div>
+            </div>
+            <div class="baccarat-betting-layout">
+              <div class="baccarat-bet-spot-box" data-bbet="player">
+                <span class="baccarat-bet-title">JOUEUR</span>
+                <span class="baccarat-odds">PAYE 1 À 1</span>
+                <div class="bet-chip-stack" id="baccarat-chips-player"></div>
+                <span class="bet-value" id="baccarat-val-player">0 €</span>
+              </div>
+              <div class="baccarat-bet-spot-box" data-bbet="tie">
+                <span class="baccarat-bet-title">ÉGALITÉ</span>
+                <span class="baccarat-odds">PAYE 8 À 1</span>
+                <div class="bet-chip-stack" id="baccarat-chips-tie"></div>
+                <span class="bet-value" id="baccarat-val-tie">0 €</span>
+              </div>
+              <div class="baccarat-bet-spot-box" data-bbet="banker">
+                <span class="baccarat-bet-title">BANQUIER</span>
+                <span class="baccarat-odds">PAYE 0.95 À 1</span>
+                <div class="bet-chip-stack" id="baccarat-chips-banker"></div>
+                <span class="bet-value" id="baccarat-val-banker">0 €</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="action-buttons-container">
+          <div style="grid-column: span 3; text-align: left; align-self: center; font-size: 0.85rem; opacity: 0.8;" id="baccarat-bet-status">
+            Cliquez sur les zones de mise pour parier (Joueur, Banquier ou Égalité).
+          </div>
+          <button id="btn-baccarat-deal" class="action-btn primary" style="grid-column: span 3;">DISTRIBUER LES CARTES</button>
+        </div>
+      </section>
+
+      <!-- 7. CRAPS VIEW -->
+      <section id="craps-view" class="game-view">
+        <div class="craps-table-container">
+          <div class="craps-table felt-felt">
+            <!-- Dice display box -->
+            <div class="craps-dice-box">
+              <div class="dice-arena">
+                <!-- 3D Dice elements -->
+                <div class="dice-cube" id="dice-1">
+                  <div class="dice-face front">●</div>
+                  <div class="dice-face back">●●●●●●</div>
+                  <div class="dice-face right">●●</div>
+                  <div class="dice-face left">●●●●●</div>
+                  <div class="dice-face top">●●●</div>
+                  <div class="dice-face bottom">●●●●</div>
+                </div>
+                <div class="dice-cube" id="dice-2">
+                  <div class="dice-face front">●</div>
+                  <div class="dice-face back">●●●●●●</div>
+                  <div class="dice-face right">●●</div>
+                  <div class="dice-face left">●●●●●</div>
+                  <div class="dice-face top">●●●</div>
+                  <div class="dice-face bottom">●●●●</div>
+                </div>
+              </div>
+              <div class="craps-status-panel">
+                <span id="craps-roll-result">Dés prêts</span>
+                <div class="point-marker" id="craps-point-indicator">POINT: -</div>
+              </div>
+            </div>
+
+            <!-- Craps betting spots -->
+            <div class="craps-betting-layout">
+              <div class="craps-bet-spot" data-cbet="pass">
+                <span class="craps-label">PASS LINE</span>
+                <span class="craps-payout">1 pour 1</span>
+                <div class="bet-chip-stack" id="craps-chips-pass"></div>
+                <span class="bet-value" id="craps-val-pass">0 €</span>
+              </div>
+              <div class="craps-bet-spot" data-cbet="dontpass">
+                <span class="craps-label">DON'T PASS</span>
+                <span class="craps-payout">1 pour 1</span>
+                <div class="bet-chip-stack" id="craps-chips-dontpass"></div>
+                <span class="bet-value" id="craps-val-dontpass">0 €</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="action-buttons-container">
+          <div style="grid-column: span 3; text-align: left; align-self: center; font-size: 0.85rem; opacity: 0.8;" id="craps-bet-status">
+            Misez sur Pass ou Don't Pass, puis lancez les dés.
+          </div>
+          <button id="btn-craps-roll" class="action-btn primary" style="grid-column: span 3;">LANCER LES DÉS</button>
+        </div>
+      </section>
+
+      <!-- 8. WHEEL OF FORTUNE VIEW -->
+      <section id="wheel-view" class="game-view">
+        <div class="wheel-fortune-container">
+          <div class="wheel-fortune-felt">
+            <!-- Vertical Wheel panel -->
+            <div class="fortune-wheel-casing">
+              <div class="fortune-pointer">▼</div>
+              <div class="fortune-wheel-outer">
+                <div class="fortune-wheel-spinner" id="fortune-wheel-spinner">
+                  <svg viewBox="0 0 240 240" width="100%" height="100%" id="fortune-wheel-svg"></svg>
+                </div>
+              </div>
+              <div class="fortune-center-peg"></div>
+            </div>
+
+            <!-- Betting Spots -->
+            <div class="fortune-betting-grid">
+              <div class="fortune-bet-box" data-wbet="1">
+                <div class="multiplier-tag tag-1">x1</div>
+                <div class="bet-chip-stack" id="fortune-chips-1"></div>
+                <span class="bet-value" id="fortune-val-1">0 €</span>
+              </div>
+              <div class="fortune-bet-box" data-wbet="2">
+                <div class="multiplier-tag tag-2">x2</div>
+                <div class="bet-chip-stack" id="fortune-chips-2"></div>
+                <span class="bet-value" id="fortune-val-2">0 €</span>
+              </div>
+              <div class="fortune-bet-box" data-wbet="5">
+                <div class="multiplier-tag tag-5">x5</div>
+                <div class="bet-chip-stack" id="fortune-chips-5"></div>
+                <span class="bet-value" id="fortune-val-5">0 €</span>
+              </div>
+              <div class="fortune-bet-box" data-wbet="10">
+                <div class="multiplier-tag tag-10">x10</div>
+                <div class="bet-chip-stack" id="fortune-chips-10"></div>
+                <span class="bet-value" id="fortune-val-10">0 €</span>
+              </div>
+              <div class="fortune-bet-box" data-wbet="20">
+                <div class="multiplier-tag tag-20">x20</div>
+                <div class="bet-chip-stack" id="fortune-chips-20"></div>
+                <span class="bet-value" id="fortune-val-20">0 €</span>
+              </div>
+              <div class="fortune-bet-box" data-wbet="40">
+                <div class="multiplier-tag tag-40">x40</div>
+                <div class="bet-chip-stack" id="fortune-chips-40"></div>
+                <span class="bet-value" id="fortune-val-40">0 €</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="action-buttons-container">
+          <div style="grid-column: span 3; text-align: left; align-self: center; font-size: 0.85rem; opacity: 0.8;" id="wheel-bet-status">
+            Placez vos jetons sur les multiplicateurs puis lancez la roue.
+          </div>
+          <button id="btn-wheel-spin" class="action-btn primary" style="grid-column: span 3;">TOURNER LA ROUE</button>
+        </div>
+      </section>
+
+    </div> <!-- /views-wrapper -->
+
+    <!-- Global Betting Board Footer for Blackjack, Roulette, Baccarat, Craps, Wheel -->
+    <footer class="game-controls" id="global-betting-board">
+      <div class="betting-board">
+        <div class="chips-container" id="chips-container">
+          <div class="chip chip-5 active" data-value="5">5</div>
+          <div class="chip chip-25" data-value="25">25</div>
+          <div class="chip chip-100" data-value="100">100</div>
+          <div class="chip chip-500" data-value="500">500</div>
+          <div class="chip chip-1000" data-value="1000">1K</div>
+        </div>
+        <div class="bet-board-actions">
+          <button id="btn-clear" class="board-btn">EFFACER LA TABLE</button>
+          <button id="btn-deal" class="board-btn deal-btn" disabled>DISTRIBUER</button>
+          <button id="btn-repeat" class="board-btn">RÉPÉTER LA MISE</button>
+        </div>
+      </div>
+    </footer>
+
+  </div> <!-- /app-container -->
+
+  <!-- Stats Modal -->
+  <div class="modal-overlay" id="stats-modal">
+    <div class="modal-content glassmorphism">
+      <button class="modal-close" id="modal-close-btn">&times;</button>
+      <h2>Tableau de Bord Imperial</h2>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-num" id="stat-hands">0</div>
+          <div class="stat-desc">Parties Jouées</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="stat-winrate">0%</div>
+          <div class="stat-desc">Taux de Victoire</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num gold-text" id="stat-max-win">0 €</div>
+          <div class="stat-desc">Plus Gros Gain</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="stat-net-profit">0 €</div>
+          <div class="stat-desc">Profit Net Global</div>
+        </div>
+      </div>
+      <div class="stats-footer">
+        <button id="btn-reset-stats" class="board-btn danger">Réinitialiser les Stats</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="game-status-toast" class="toast-announcement">
+    <span id="toast-text">JACKPOT</span>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
